@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Permission Demo</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#111827;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.box{
+    width:340px;
+    background:#1f2937;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+#status{
+    margin-top:20px;
+    text-align:left;
+    font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Permission Demo</h2>
+<p>Click the button below.</p>
+
+<button onclick="requestPermissions()">
+Grant Permissions
+</button>
+
+<div id="status"></div>
+</div>
+
+<script>
+
+async function requestPermissions(){
+
+const status=document.getElementById("status");
+
+status.innerHTML="";
+
+
+// Notification
+if("Notification" in window){
+await Notification.requestPermission();
+status.innerHTML+="🔔 Notification: "+Notification.permission+"<br>";
+}
+
+// Location
+if(navigator.geolocation){
+navigator.geolocation.getCurrentPosition(
+()=>{
+status.innerHTML+="📍 Location: Granted<br>";
+},
+()=>{
+status.innerHTML+="📍 Location: Denied<br>";
+}
+);
+}
+
+// Camera + Microphone
+try{
+await navigator.mediaDevices.getUserMedia({
+video:true,
+audio:true
+});
+status.innerHTML+="📷 Camera: Granted<br>";
+status.innerHTML+="🎤 Microphone: Granted<br>";
+}catch(e){
+status.innerHTML+="📷/🎤 Camera or Microphone: Denied<br>";
+}
+
+}
+
+</script>
+
+</body>
+</html>
